@@ -36,7 +36,9 @@ vera/
 │   └── YYYY-MM-DD.md     # Daily memory files
 ├── archive/              # Completed/paused projects
 ├── meta/                 # System-level notes
-└── templates/            # Templates for new entries
+├── templates/            # Templates for new entries
+└── tools/                # Utilities
+    └── vera_index.py     # SQLite indexer — makes VERA searchable
 ```
 
 ## How It Works
@@ -65,6 +67,35 @@ This takes seconds and gives the AI full context about who it is, what it's work
 ### The Canary Test
 
 VERA includes a built-in "hallucination canary" — a specific greeting or behavior the AI must perform at session start. If it fails, the user knows the AI isn't properly initialized and should reload.
+
+## Tools
+
+### vera_index.py — SQLite Indexer
+
+The indexer scans your VERA markdown files and builds a searchable SQLite database. It extracts metadata (title, tags, status, importance) from each file and tracks changes over time.
+
+**Why use it?**
+- Search across all VERA files by keyword, tag, or status
+- Track which files are most important (importance scoring)
+- Estimate token counts for LLM context management
+- Detect changes via checksums (know what's been modified)
+- Query your AI's memory programmatically
+
+**Setup:**
+```bash
+# Build the index from your VERA directory
+python tools/vera_index.py build
+
+# Query the index
+python tools/vera_index.py query
+
+# Sync after changes
+python tools/vera_index.py sync
+```
+
+**Requirements:** Python 3.8+ (uses only stdlib — sqlite3, os, json, hashlib)
+
+No external dependencies. No pip install needed. Just run it.
 
 ## Getting Started
 
